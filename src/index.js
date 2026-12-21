@@ -97,7 +97,7 @@ app.all('/api/auth/*', (req, res) => authHandler(req, res));
 // Stripe webhook must receive the untouched raw body for signature verification.
 app.post('/api/payments/stripe/webhook', express.raw({ type: 'application/json' }), stripeWebhook);
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/api/health', (req, res) =>

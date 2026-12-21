@@ -1,7 +1,7 @@
 import { Batch } from './batch.model.js';
 import { Crop } from '../crop/crop.model.js';
 import { Order } from '../order/order.model.js';
-import { HttpError } from '../../lib/http.js';
+import { HttpError, cleanImage } from '../../lib/http.js';
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const num = (v, name, { min = 0, integer = false, allowZero = false } = {}) => {
@@ -34,7 +34,7 @@ const validateCore = (data, { partial = false } = {}) => {
   if (!partial || has('deliveryCharge'))
     out.deliveryCharge = num(data.deliveryCharge ?? 0, 'Delivery charge', { min: 0, allowZero: true });
   if (has('description')) out.description = data.description || '';
-  if (has('image')) out.image = data.image || '';
+  if (has('image')) out.image = cleanImage(data.image, { maxLength: 1200000 });
   if (has('cropId')) {
     out.cropId = data.cropId;
   }
